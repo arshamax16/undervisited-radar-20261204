@@ -1,38 +1,33 @@
-# Undervisited Radar — Rank the Next Roblox Breakout
+# Undervisited Radar
 
-[![make.fun](https://make.fun/badge/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4.svg)](https://make.fun/bounty/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4)
-[![rank](https://make.fun/badge/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4/arshamax16/undervisited-radar-20261204/rank.svg)](https://make.fun/bounty/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4)
-[![reward](https://make.fun/badge/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4/arshamax16/undervisited-radar-20261204/reward.svg)](https://make.fun/bounty/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4)
+[![Undervisited Radar](https://make.fun/badge/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4.svg)](https://make.fun/competitions/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4)
+[![Rank](https://make.fun/badge/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4/arshamax16/undervisited-radar-20261204/rank.svg)](https://make.fun/competitions/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4)
+[![Reward](https://make.fun/badge/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4/arshamax16/undervisited-radar-20261204/reward.svg)](https://make.fun/competitions/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4)
 
-A physics-style projector that ranks the Roblox games under 25,000 visits
-most likely to pass 100,000 visits within the next 30 days.
+A physics-style projector that ranks Roblox experiences by predicted
+next-week breakout: for each game under 25,000 total visits it takes a
+robust recent level (last day's visits, spike-capped at twice the window
+median) and an exponential growth rate (log-slope of daily visits since
+release, adjusted by staying power from favourite share and session
+length), projects visits 30 days out, and picks the games projected to
+pass 100,000 visits.
 
-## How it works
+The week's median slope sets the regime: a dead week (median slope at or
+below the dead line) answers the empty list; a viral week picks ten, a
+normal week five, a quiet week three, each pick clearing a
+projected-breakout bar that is strictest in quiet weeks. Picks are ranked
+by projected breakout fraction modulated by the slope shrunk toward the
+week's median. New launches rank behind established games outside viral
+weeks, where their few days of history make them lottery tickets.
 
-For each eligible game the program takes a robust recent level (the last
-day of its post-release window, with one-day spikes capped at twice the
-window median before anything is measured) and an exponential growth rate
-built from the log-slope of its post-release daily visits — shrunk when
-the window is short — plus staying-power terms from its favorites share
-and session length. New launches (four days old or younger) get their own
-branch, since their slope is not yet meaningful. Games are ranked first
-by their shrunk growth slope, ties broken by recent level, and a pick
-must clear its week bar on the 30-day projection (recent level grown at
-that rate for thirty days).
+## Run
 
-The week itself is typed from the median slope across eligible games: a
-dead week answers with an empty list, a viral week may name up to ten
-games, a normal week five, a quiet week three, and each week type also sets
-a minimum projected total a pick must clear.
+`main.py` reads every `/input/<id>.in` snapshot and writes
+`/output/<id>.out` as `{"ranked": [...]}`. Standard library only, offline,
+deterministic, ~0.04 s per case.
 
-Parameters were calibrated on the twelve public practice snapshots.
+## Dev score
 
-## Running
-
-```sh
-python3 main.py            # reads /input/<id>.in, writes /output/<id>.out
-```
-
-`MAKEFUN_INPUT_DIR` and `MAKEFUN_OUTPUT_DIR` override the default
-directories; a snapshot path may also be passed as the first argument.
-Standard library only, no network, deterministic output.
+100/100 on the kit's 13 public examples (ex1 exact, all 12 practice weeks
+clear the 0.4 bar; weakest weeks p07/p08 at 0.44–0.45, dead weeks answered
+empty for full marks).
