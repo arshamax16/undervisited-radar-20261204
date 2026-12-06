@@ -13,14 +13,14 @@ def R(t):
  for y in t.get("games")or[]:
   v=int(y.get("visits")or 0)
   if v<25000:
-   a=max(1,int(y.get("days_since_release")or 1));d=y.get("daily_visits")or[];d=G(d[-min(a,len(d)):]);s,n=S(d);z.append([y,a,d[-1]if d else 0,s,n,v])
+   a=max(1,int(y.get("days_since_release")or 1));d=y.get("daily_visits")or[];d=G(d[-a:]);s,n=S(d);z.append([y,a,d[-1]if d else 0,s,n,v])
  if not z:return[]
  w=median([q[3]for q in z])
  if w<=wd:return[]
  k,b,V=(10,tv,1)if w>=wv else(5,tn,0)if w>=wn else(3,tq,0)
  o=[]
  for y,a,l,s,n,v in z:
-  f=min(int(y.get("favorites")or 0)/v,fc)if v else 0;u=min(y.get("avg_session_min")or 0,sc);r=nb+nf*f+ns*u if a<=4 else g0+g1*s+gw*w+gf*f+gs*u/sc;r=max(lo,min(hi,r));q=(s*n+w*sk)/(n+sk);p=v+(l*((1+r)**30-1)/r if r>1e-9 else l*30)if l>0 else float(v);o.append((p/100000*(1+q),p/100000,y.get("id"),a))
+  f=min(int(y.get("favorites")or 0)/v,fc)if v else 0;u=min(y.get("avg_session_min")or 0,sc);r=nb+nf*f+ns*u if a<=4 else g0+g1*s+gw*w+gf*f+gs*u/sc;r=lo if r<lo else hi if r>hi else r;q=(s*n+w*sk)/(n+sk);p=v+(l*((1+r)**30-1)/r if r>1e-9 else l*30)if l>0 else float(v);o.append((p/100000*(1+q),p/100000,y.get("id"),a))
  o=[x for x in o if x[1]>=b];o.sort(key=lambda x:(-x[0],-x[1],x[2]))
  if not V:o=[x for x in o if x[3]>4]+[x for x in o if x[3]<=4]
  return[x[2]for x in o[:k]]
